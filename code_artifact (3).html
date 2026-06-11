@@ -1,0 +1,48 @@
+<!-- ... existing code ... -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('bg-govBlue-800', 'text-white', 'font-semibold');
+                b.classList.add('text-govBlue-100');
+            });
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('bg-govBlue-800', 'text-white', 'font-semibold');
+        }
+
+        // تحسين دالة المشاركة لتكون أكثر استقراراً وتمنع ظهور الأخطاء
+        async function shareDashboard() {
+            const shareData = {
+                title: 'مشروع التخرج: الحوكمة والتحول الرقمي',
+                text: 'لوحة مؤشرات مشروع التخرج - كلية التربية جامعة الإسكندرية',
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    // النسخ للحافظة كبديل في حال عدم دعم المشاركة
+                    await navigator.clipboard.writeText(window.location.href);
+                    // رسالة توضيحية بسيطة بدون استخدام alert
+                    const msg = document.createElement('div');
+                    msg.textContent = 'تم نسخ الرابط للحافظة!';
+                    msg.style.position = 'fixed';
+                    msg.style.bottom = '20px';
+                    msg.style.right = '20px';
+                    msg.style.background = '#0c4a6e';
+                    msg.style.color = 'white';
+                    msg.style.padding = '10px 20px';
+                    msg.style.borderRadius = '8px';
+                    document.body.appendChild(msg);
+                    setTimeout(() => msg.remove(), 2000);
+                }
+            } catch (err) {
+                console.log('Error sharing:', err);
+            }
+        }
+        
+        // ... (Chart initialization script remains unchanged) ...
+    </script>
+</body>
+</html>
